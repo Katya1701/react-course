@@ -1,4 +1,4 @@
-import { restaurants } from './materials/mock.js';
+import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import Restaurant from './components/Restaurant';
 import Layout from './components/Layout.jsx';
@@ -7,6 +7,7 @@ import { UserProvider } from './contexts/UserContext.jsx';
 import styles from './App.module.css';
 
 function App() {
+  const restaurants = useSelector((state) => state.restaurants);
   const [activeId, setActiveId] = useState(restaurants[0]?.id);
   const activeRestaurant = restaurants.find((item) => item.id === activeId);
 

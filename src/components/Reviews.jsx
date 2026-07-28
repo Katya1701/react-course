@@ -1,4 +1,5 @@
 import { useUser } from '../contexts/UserContext';
+import Review from './Review';
 import ReviewForm from './ReviewForm';
 import styles from './Reviews.module.css';
 
@@ -12,10 +13,8 @@ function Reviews({ reviews }) {
 
       {hasReviews ? (
         <ul className={styles.list}>
-          {reviews.map((review) => (
-            <li key={review.id} className={styles.reviewItem}>
-              {review.text}
-            </li>
+          {reviews.map((reviewId) => (
+            <Review key={reviewId} reviewId={reviewId} />
           ))}
         </ul>
       ) : (
