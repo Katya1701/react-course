@@ -1,27 +1,16 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useUser } from '../contexts/UserContext';
-import { addToCart, removeFromCart } from '../redux/slices/cartSlice';
+import { useDishCount } from '../hooks/useDishCount';
+import { selectDishById } from '../redux/slices/dishSlice';
 import Counter from './Counter';
 import styles from './Dish.module.css';
 
 function Dish({ dishId }) {
-  const dispatch = useDispatch();
   const { user } = useUser();
-  const dish = useSelector((state) =>
-    state.dishes.find((item) => item.id === dishId)
-  );
-  const count = useSelector((state) => state.cart[dish.id] || 0);
+  const dish = useSelector((state) => selectDishById(state, dishId));
+  const { count, increment, decrement } = useDishCount(dishId);
 
   if (!dish) return null;
-  const decrement = () => {
-    if (count <= 0) return;
-    dispatch(removeFromCart(dishId));
-  };
-
-  const increment = () => {
-    if (count >= 5) return;
-    dispatch(addToCart(dishId));
-  };
 
   return (
     <li className={styles.dish}>

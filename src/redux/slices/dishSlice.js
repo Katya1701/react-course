@@ -7,4 +7,7 @@ export const dishSlice = createSlice({
   reducers: {},
 });
 
+export const selectDishById = (state, dishId) =>
+  state.dishes?.find((dish) => dish.id === dishId);
+
 export default dishSlice.reducer;

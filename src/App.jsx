@@ -8,8 +8,9 @@ import styles from './App.module.css';
 
 function App() {
   const restaurants = useSelector((state) => state.restaurants);
-  const [activeId, setActiveId] = useState(restaurants[0]?.id);
-  const activeRestaurant = restaurants.find((item) => item.id === activeId);
+  const [activeId, setActiveId] = useState(null);
+  const activeRestaurant =
+    restaurants.find((item) => item.id === activeId) ?? restaurants[0];
 
   return (
     <ThemeProvider>
@@ -18,24 +19,20 @@ function App() {
           <div className={styles.container}>
             <div className={styles.tabs}>
               {restaurants.map((restaurant) => {
-                const isActive = restaurant.id === activeId;
+                const isActive = restaurant.id === activeRestaurant?.id;
 
                 return (
                   <button
                     key={restaurant.id}
                     className={`${styles.tab} ${isActive ? styles.activeTab : ''}`}
-                    onClick={() => {
-                      if (!isActive) {
-                        setActiveId(restaurant.id);
-                      }
-                    }}
+                    onClick={() => setActiveId(restaurant.id)}
                   >
                     {restaurant.name}
                   </button>
                 );
               })}
             </div>
-            <Restaurant restaurant={activeRestaurant} />
+            {activeRestaurant && <Restaurant restaurant={activeRestaurant} />}
           </div>
         </Layout>
       </UserProvider>

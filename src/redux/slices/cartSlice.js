@@ -20,5 +20,8 @@ export const cartSlice = createSlice({
   },
 });
 
+export const selectCartItemAmountById = (state, dishId) =>
+  state.cart?.[dishId] || 0;
+
 export const { addToCart, removeFromCart } = cartSlice.actions;
 export default cartSlice.reducer;

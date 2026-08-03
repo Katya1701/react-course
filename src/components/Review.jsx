@@ -1,13 +1,13 @@
 import { useSelector } from 'react-redux';
+import { selectReviewById } from '../redux/slices/reviewSlice';
+import { selectUserById } from '../redux/slices/userSlice';
 import styles from './Reviews.module.css';
 
 function Review({ reviewId }) {
-  const review = useSelector((state) =>
-    state.reviews?.find((item) => item.id === reviewId)
-  );
+  const review = useSelector((state) => selectReviewById(state, reviewId));
 
   const author = useSelector((state) =>
-    state.users?.find((u) => u.id === review?.userId || u.id === review?.user)
+    selectUserById(state, review?.userId || review?.user)
   );
 
   if (!review) return null;
