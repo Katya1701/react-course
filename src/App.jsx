@@ -1,4 +1,4 @@
-import { restaurants } from './materials/mock.js';
+import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import Restaurant from './components/Restaurant';
 import Layout from './components/Layout.jsx';
@@ -7,8 +7,21 @@ import { UserProvider } from './contexts/UserContext.jsx';
 import styles from './App.module.css';
 
 function App() {
-  const [activeId, setActiveId] = useState(restaurants[0]?.id);
-  const activeRestaurant = restaurants.find((item) => item.id === activeId);
+  const restaurantIds = useSelector((state) => state.restaurants.ids);
+  const restaurantsEntites = useSelector((state) => state.restaurants.entities);
+
+  console.log('restaurantIds:', restaurantIds);
+  console.log('restaurantsEntites:', restaurantsEntites);
+
+  const [activeId, setActiveId] = useState(null);
+  const activeIdValue = activeId ?? restaurantIds?.[0];
+  const activeRestaurant = activeIdValue
+    ? restaurantsEntites[activeIdValue]
+    : null;
+
+  if (!restaurantIds) {
+    return null;
+  }
 
   return (
     <ThemeProvider>
@@ -16,25 +29,22 @@ function App() {
         <Layout>
           <div className={styles.container}>
             <div className={styles.tabs}>
-              {restaurants.map((restaurant) => {
-                const isActive = restaurant.id === activeId;
+              {restaurantIds.map((id) => {
+                const restaurant = restaurantsEntites[id];
+                const isActive = id === activeIdValue;
 
                 return (
                   <button
-                    key={restaurant.id}
+                    key={id}
                     className={`${styles.tab} ${isActive ? styles.activeTab : ''}`}
-                    onClick={() => {
-                      if (!isActive) {
-                        setActiveId(restaurant.id);
-                      }
-                    }}
+                    onClick={() => setActiveId(id)}
                   >
                     {restaurant.name}
                   </button>
                 );
               })}
             </div>
-            <Restaurant restaurant={activeRestaurant} />
+            {activeRestaurant && <Restaurant restaurant={activeRestaurant} />}
           </div>
         </Layout>
       </UserProvider>

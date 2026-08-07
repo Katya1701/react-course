@@ -1,21 +1,16 @@
-import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useUser } from '../contexts/UserContext';
+import { useDishCount } from '../hooks/useDishCount';
+import { selectDishById } from '../redux/slices/dishSlice';
 import Counter from './Counter';
 import styles from './Dish.module.css';
 
-function Dish({ dish }) {
-  const [count, setCount] = useState(0);
+function Dish({ dishId }) {
   const { user } = useUser();
+  const dish = useSelector((state) => selectDishById(state, dishId));
+  const { count, increment, decrement } = useDishCount(dishId);
 
-  const decrement = () => {
-    if (count <= 0) return;
-    setCount(count - 1);
-  };
-
-  const increment = () => {
-    if (count >= 5) return;
-    setCount(count + 1);
-  };
+  if (!dish) return null;
 
   return (
     <li className={styles.dish}>

@@ -10,8 +10,8 @@ function Menu({ menu }) {
     <div>
       <h3 className={styles.title}>Меню</h3>
       <ul className={styles.list}>
-        {menu.map((dish) => (
-          <Dish key={dish.id} dish={dish} />
+        {menu.map((dishId) => (
+          <Dish key={dishId} dishId={dishId} />
         ))}
       </ul>
     </div>
