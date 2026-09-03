@@ -1,10 +1,11 @@
 import { Outlet, Link, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { selectRestaurantById } from '../redux/slices/restaurantSlice';
 
 export default function RestaurantPage() {
   const { restaurantId } = useParams();
-  const restaurant = useSelector(
-    (state) => state.restaurants.entities[restaurantId]
+  const restaurant = useSelector((state) =>
+    selectRestaurantById(state, restaurantId)
   );
 
   if (!restaurant) {

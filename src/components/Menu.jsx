@@ -1,13 +1,14 @@
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { selectRestaurantById } from '../redux/slices/restaurantSlice';
 import Dish from './Dish';
 import styles from './Menu.module.css';
 
 export default function Menu() {
   const { restaurantId } = useParams();
 
-  const restaurant = useSelector(
-    (state) => state.restaurants.entities[restaurantId]
+  const restaurant = useSelector((state) =>
+    selectRestaurantById(state, restaurantId)
   );
   const menu = restaurant?.menu;
 
